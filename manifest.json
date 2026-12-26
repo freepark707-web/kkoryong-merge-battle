@@ -1,0 +1,18 @@
+{
+  "name": "꼬룡이 머지 배틀 - Kkoryong Merge Defense",
+  "short_name": "꼬룡이 머지배틀",
+  "description": "합체하면 진짜 두 발로 뛰어나가 싸우는 꼬룡이 4형제 AI 모션 머지 디펜스!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "./assets/icons/kkoryong.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

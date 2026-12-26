@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>🐉 꼬룡이 머지 배틀 | Kkoryong Merge Defense</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/kkoryong.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/kkoryong.png" />
+  <link rel="stylesheet" href="./style.css?v=1" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Top HUD -->
+    <header id="top-hud">
+      <div class="hud-left">
+        <div class="pill wave-pill">
+          <span class="pill-ico">⚔️</span>
+          <span id="wave-label">WAVE 1</span>
+        </div>
+        <div class="pill gold-pill">
+          <span class="pill-ico">🪙</span>
+          <span id="gold-num">60</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-speed" class="icon-btn" title="Speed">1×</button>
+        <button id="btn-lang" class="icon-btn" title="Language">KR</button>
+        <button id="btn-sound" class="icon-btn" title="Sound">🔊</button>
+        <button id="btn-install" class="install-btn hidden" title="Install App">📲 <span id="install-txt">앱설치</span></button>
+      </div>
+    </header>
+
+    <!-- Live Battlefield Arena (Top 54%) -->
+    <section id="arena-wrap">
+      <canvas id="battle-canvas"></canvas>
+
+      <!-- Castle HP & Boss HP Bars -->
+      <div id="arena-bars">
+        <div class="castle-hp-box">
+          <div class="bar-label">🏰 <span id="castle-hp-txt">100/100</span></div>
+          <div class="bar-track"><div id="castle-hp-fill" class="bar-fill hp-fill" style="width:100%"></div></div>
+        </div>
+        <div id="boss-hp-box" class="boss-hp-box hidden">
+          <div class="bar-label">👑 <span id="boss-name">DARK KING</span> <span id="boss-hp-txt">0/0</span></div>
+          <div class="bar-track"><div id="boss-hp-fill" class="bar-fill boss-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+
+      <!-- Motion Badge & Dynamic Center Banner -->
+      <div id="motion-badge">🎬 fal.ai REAL WALK/RUN</div>
+      <div id="center-banner" class="hidden"></div>
+      <div id="evo-toast" class="hidden"></div>
+    </section>
+
+    <!-- Tactile Merge Board + Controls (Bottom 46%) -->
+    <section id="board-wrap">
+      <div id="board-header">
+        <div class="board-title-group">
+          <span id="board-title">🐉 드래그해서 같은 용 합체!</span>
+          <span id="best-badge">BEST W1</span>
+        </div>
+        <div id="tier-strip" title="Evolution Tiers"></div>
+      </div>
+
+      <!-- 4x3 Interactive Merge Canvas / Grid -->
+      <div id="merge-board-area">
+        <canvas id="board-canvas"></canvas>
+      </div>
+
+      <!-- Action Dock -->
+      <div id="action-dock">
+        <button id="btn-summon" class="dock-btn summon-btn">
+          <div class="dock-main">🥚 <span id="summon-txt">꼬룡이 소환</span></div>
+          <div class="dock-sub">🪙 <span id="summon-cost">15</span></div>
+        </button>
+
+        <button id="btn-rush" class="dock-btn rush-btn" disabled>
+          <div class="rush-progress" id="rush-fill" style="width:0%"></div>
+          <div class="dock-content">
+            <div class="dock-main">🔥 <span id="rush-txt">전원 돌격!</span></div>
+            <div class="dock-sub" id="rush-pct">0%</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Start / Title Overlay -->
+    <div id="start-overlay" class="modal-backdrop">
+      <div class="modal-card start-card">
+        <div class="start-badge">✨ fal.ai REAL AI MOTION MERGE ✨</div>
+        <h1 id="start-title">🐉 꼬룡이 머지 배틀</h1>
+        <p id="start-desc">같은 꼬룡이를 드래그해 합체하면<br><strong>진짜 두 발로 뛰어나가</strong> 몬스터를 격파해요!</p>
+        <div class="start-preview-row">
+          <div class="preview-chip"><img src="./assets/icons/kkoryong.png" alt="Lv.1" /><span>Lv.1 꼬룡이</span></div>
+          <div class="preview-arrow">➜</div>
+          <div class="preview-chip"><img src="./assets/icons/gwiryeong.png" alt="Lv.2" /><span>Lv.2 귀룡이</span></div>
+          <div class="preview-arrow">➜</div>
+          <div class="preview-chip"><img src="./assets/icons/naryong.png" alt="Lv.3" /><span>Lv.3 나룡이</span></div>
+          <div class="preview-arrow">➜</div>
+          <div class="preview-chip"><img src="./assets/icons/ttungryong.png" alt="Lv.4" /><span>Lv.4 뚱룡이</span></div>
+        </div>
+        <button id="btn-play" class="primary-big-btn">⚔️ 출격 시작! (PLAY)</button>
+        <div class="start-foot">ORCA LAB · 모바일/PC 무료 · 앱 설치 지원</div>
+      </div>
+    </div>
+
+    <!-- Game Over / Retry Overlay -->
+    <div id="gameover-overlay" class="modal-backdrop hidden">
+      <div class="modal-card gameover-card">
+        <h2 id="go-title">💥 성벽이 무너졌어요!</h2>
+        <p id="go-stats">도달 웨이브: WAVE 1 · 총 합체: 0회</p>
+        <div class="go-actions">
+          <button id="btn-revive" class="primary-big-btn">🛡️ 성벽 복구 & 이어하기!</button>
+          <button id="btn-restart" class="secondary-btn">🔄 처음부터 다시</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js?v=1"></script>
+</body>
+</html>
